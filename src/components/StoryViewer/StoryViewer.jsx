@@ -6,11 +6,10 @@ function StoryViewer({ stories, activeStoryIndex, setActiveStoryIndex }) {
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
   
-  // En az 50 piksellik bir kaydırma olmalı ki yanlışlıkla geçmesin
   const minSwipeDistance = 50;
 
   const onTouchStart = (e) => {
-    setTouchEnd(null); // Reset
+    setTouchEnd(null);
     setTouchStart(e.targetTouches[0].clientX);
   };
 
@@ -26,16 +25,15 @@ function StoryViewer({ stories, activeStoryIndex, setActiveStoryIndex }) {
     const isRightSwipe = distance < -minSwipeDistance;
 
     if (isLeftSwipe) {
-      // Sola kaydırdı -> Sonraki Story
+
       if (activeStoryIndex < stories.length - 1) {
         setActiveStoryIndex(activeStoryIndex + 1);
       } else {
-        setActiveStoryIndex(null); // Sonuncuda ise kapat
+        setActiveStoryIndex(null);
       }
     }
 
     if (isRightSwipe) {
-      // Sağa kaydırdı -> Önceki Story
       if (activeStoryIndex > 0) {
         setActiveStoryIndex(activeStoryIndex - 1);
       }
@@ -53,12 +51,11 @@ function StoryViewer({ stories, activeStoryIndex, setActiveStoryIndex }) {
     return () => clearInterval(interval); // Cleanup [cite: 57]
   }, [activeStoryIndex, stories]);
 
-  // 2️⃣ Progress %100 olunca sonraki story'ye geç [cite: 94, 95]
   useEffect(() => {
     if (progress < 100) return;
 
     setActiveStoryIndex((prev) => {
-      if (prev >= stories.length - 1) return null; // Son story ise kapat [cite: 96]
+      if (prev >= stories.length - 1) return null;
       return prev + 1;
     });
   }, [progress, stories.length, setActiveStoryIndex]);
@@ -66,14 +63,15 @@ function StoryViewer({ stories, activeStoryIndex, setActiveStoryIndex }) {
   if (!stories || stories.length === 0 || activeStoryIndex === null) return null;
 
   return (
-  // z-50 ile her şeyin üstüne çıkmasını sağlıyoruz
-  <div className="fixed inset-0 z-50 bg-purple-900 flex flex-col items-center justify-center overflow-hidden touch-none"
-      onTouchStart={onTouchStart}
-      onTouchMove={onTouchMove}
-      onTouchEnd={onTouchEnd}>
+<div 
+  className="fixed inset-0 z-50 bg-gradient-to-b from-[#1a1a2e] to-black flex flex-col items-center justify-center overflow-hidden touch-none"
+  onTouchStart={onTouchStart}
+  onTouchMove={onTouchMove}
+  onTouchEnd={onTouchEnd}
+>
     
     {/* Progress Bar Konumlandırma - Üstte Sabit  */}
-    <div className="absolute top-0 left-0 right-0 z-50 pt-4 px-2 bg-gradient-to-b from-black/80 to-transparent pb-10">
+    <div className="absolute top-0 left-0 right-0 z-50 pt-4 px-2 bg-gradient-to-b from-purple/80 to-transparent pb-10">
       <ProgressBar
         stories={stories}
         activeIndex={activeStoryIndex}
@@ -89,7 +87,6 @@ function StoryViewer({ stories, activeStoryIndex, setActiveStoryIndex }) {
       ×
     </button>
 
-    {/* Görsel Alanı - 1080x1920 oranına uygun [cite: 100] */}
     <div className="w-full h-full flex items-center justify-center">
       <img
         src={stories[activeStoryIndex].imageData}
@@ -100,5 +97,6 @@ function StoryViewer({ stories, activeStoryIndex, setActiveStoryIndex }) {
   </div>
 );
 }
+
 
 export default StoryViewer;
