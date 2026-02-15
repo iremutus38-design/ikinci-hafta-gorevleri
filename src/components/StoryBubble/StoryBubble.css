@@ -1,0 +1,26 @@
+.storyBubble {
+
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  border: 3px solid #ff007a;
+  flex-shrink: 0;
+
+  transition: transform 0.2s ease;
+
+}
+
+.storyBubble:hover {
+  transform: scale(1.1);
+}
+
+.storyImage {
+
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+
+}

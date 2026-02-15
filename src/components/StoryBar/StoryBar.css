@@ -1,0 +1,11 @@
+.storyBar {
+  display: flex;
+  overflow-x: auto; /* Yatay scroll aktif */
+  white-space: nowrap;
+  scrollbar-width: none; /* Firefox için scrollbar gizleme */
+  padding: 10px;
+  gap: 12px;
+}
+.storyBar::-webkit-scrollbar {
+  display: none; /* Chrome/Safari için scrollbar gizleme */
+}
